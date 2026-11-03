@@ -5,6 +5,65 @@ What changed in each release, written for the people who use PrismDesk.
 The version number is the one in the host window's title bar, and on the device
 under Settings → About → Third-party licenses.
 
+## 1.3.0 — 2026-11-03
+
+Update both ends to get everything in this release. 1.3.0 still connects to 1.2.0
+in either direction; the change marked below only works when both the host and the
+app are 1.3.0. Update the PC first, then the app.
+
+### Added
+
+- **Pinch to zoom the streamed screen.** With the trackpad, spread two fingers to
+  zoom in on the PC's screen and drag to move around; the view follows the cursor
+  near the edges. With touch, turn on **Zoom view** in the controls: your fingers
+  then move the view and nothing is sent to the PC until you press **Done**.
+  **Fit** returns to the whole screen. Zoom is not remembered and resets when the
+  device turns. Free.
+- **Switching the performance profile while streaming now reaches the device.**
+  When you change the profile during a session, a 1.3.0 host tells a 1.3.0 app what
+  was actually applied, and the matching intra-refresh and partial-resend settings
+  change with it. An older app keeps working as before.
+- **Video rendering setting on the device.** Under Settings → **Video rendering**,
+  choose automatic, **Redraw on the GPU** or **Show directly**. Automatic redraws
+  on the GPU only on models we have tested (for now the Lenovo Tab TB373FU) and
+  shows the video directly elsewhere. Takes effect from the next connection.
+
+### Changed
+
+- **The host window is redesigned.** The window has six pages: **Connect**,
+  **Devices**, **Displays**, **Settings**, **Statistics** and **Log**. The QR code,
+  the PIN and the fingerprint sit at the top of Connect, so pairing no longer needs
+  scrolling. Devices lists who is connected, recent connections and trusted devices
+  (moved here from Settings). Settings are grouped into categories and saved the
+  moment you change them. Statistics opens with a banner for anything abnormal. The
+  window follows Windows' light or dark setting, and the wording is shorter. Closing
+  the window tells you once that PrismDesk keeps running in the tray. The connection
+  string is no longer shown on screen; use the copy button.
+- **Lower delay on the path from the PC's screen to the device.** The host now sends
+  a frame as soon as the screen produces it instead of waiting for the next tick,
+  the app receives video on a dedicated thread, and the app asks for drawing on the
+  device's own clock and, in the low-latency profile, at the highest refresh rate
+  your device's settings allow.
+- **The low-latency profile drops frames on a congested network.** When the link is
+  clearly congested, the host skips every other frame before encoding rather than
+  letting the delay build up. It never skips the frames that repair the picture.
+- **A sharper picture after the app asks for a fresh image on a still screen.** When
+  the screen is not changing and a new image is requested, the host now refines the
+  picture over the next moments instead of leaving it coarse.
+- **The host starts faster when the first stream begins.** The colour-conversion
+  shaders are built with the host instead of being compiled when a stream starts.
+
+### Fixed
+
+- The host window's Displays page could remove the virtual display that a
+  connected device was streaming to. It now refuses, and names you give to
+  virtual displays you add by hand are limited to 12 letters and digits.
+- Switching the profile while the connection was interrupted could leave the
+  encoder at the previous frame rate after the video came back, until the stream
+  was restarted.
+- Two devices sending split video to the host at the same time could be mixed up.
+  Each session now has its own key.
+
 ## 1.2.0 — 2026-10-14
 
 Update both ends: the host on the PC and the app on the device. 1.2.0 does not

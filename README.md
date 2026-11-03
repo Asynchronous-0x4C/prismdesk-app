@@ -23,7 +23,7 @@ nothing leaves your network.
 
 | | |
 |---|---|
-| **Windows host** | [PrismDesk for Windows](https://github.com/Asynchronous-0x4C/prismdesk-app/releases/latest/download/PrismDesk-Setup.exe) — signed installer, 1.2.0 |
+| **Windows host** | [PrismDesk for Windows](https://github.com/Asynchronous-0x4C/prismdesk-app/releases/latest/download/PrismDesk-Setup.exe) — signed installer, 1.3.0 |
 | **Android app** | [PrismDesk on Google Play](https://play.google.com/store/apps/details?id=com.prismdesk.client) |
 | **Checksums** | [SHA256SUMS.txt](https://github.com/Asynchronous-0x4C/prismdesk-app/releases/latest) |
 
@@ -91,7 +91,7 @@ flowchart LR
 | | |
 |---|---|
 | **5.0 Mbps** | Video at 2944×1840. spacedesk used 24.7 Mbps on the same content in the same test. |
-| **8.9 kbps** | Idle, on a still screen. |
+| **8.1 kbps** | Idle, on a still screen. |
 | **hdrSdrRatio 7.999703** | HDR end to end on a Pixel 9 — BT.2020 with a PQ curve, no silent fall back to SDR. |
 | **12 of 12** | Sessions recovered after Wi-Fi was cut for 2, 5 and 10 seconds, four times each. |
 

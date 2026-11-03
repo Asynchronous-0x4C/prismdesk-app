@@ -56,6 +56,7 @@ screenshot with it on is also what helps most when you report a problem.
 - ["The connection dropped. Reconnecting…"](#the-connection-dropped-reconnecting)
 - ["The host is not responding"](#the-host-is-not-responding)
 - [The picture does not arrive, or breaks into blocks](#the-picture-does-not-arrive-or-breaks-into-blocks)
+- [The picture lags a little behind](#the-picture-lags-a-little-behind)
 - [The tablet shows a copy of the PC's screen](#the-tablet-shows-a-copy-of-the-pcs-screen)
 - [No sound on the device](#no-sound-on-the-device)
 - [A drawing app ignores the pen](#a-drawing-app-ignores-the-pen)
@@ -234,6 +235,19 @@ controls** and choose **Disconnect**.
 - **"The decoder could not be started"** on the device. The message names the
   codec and size it tried. Try the app's Settings → **Codec** → **H.264**, or a
   smaller **Virtual display resolution**, and connect again.
+
+### The picture lags a little behind
+
+Windows composes the whole desktop, the virtual display included, on the
+refresh of the PC's **main monitor**. PrismDesk picks up each new picture of
+the virtual display as soon as Windows has composed it, so part of the delay is
+set by the main monitor's refresh rate, and PrismDesk cannot shorten that part
+from its side.
+
+If the main monitor can run faster, raise it: Windows Settings → System →
+Display → select the main monitor → **Advanced display** → **Choose a refresh
+rate**. A new picture can wait up to one refresh of the main monitor before
+Windows composes it: about 17 ms at 60 Hz, about 7 ms at 144 Hz.
 
 ### The tablet shows a copy of the PC's screen
 

@@ -1,6 +1,6 @@
 # Known issues
 
-Current as of **1.2.0**. Fixed entries stay on this page with the version
+Current as of **1.3.0**. Fixed entries stay on this page with the version
 that fixed them, so that a search that lands here still confirms the symptom.
 
 Anything not listed here is either on a page of its own (below), in
