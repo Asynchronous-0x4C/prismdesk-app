@@ -70,9 +70,10 @@ weekend proving them:
 - **The installer asks for administrator rights**, then adds a display driver,
   six inbound firewall rules and a start-up entry. It says so before it does it,
   and [docs/setup-wifi.md](docs/setup-wifi.md) lists the ports.
-- **Nothing leaves your network and we run no servers the apps talk to.** There
-  is no account to take over — and, equally, nothing we can revoke for you
-  remotely.
+- **We run no servers the apps talk to.** Your screen, audio and input stay on
+  your own network. The exceptions are the buttons and the QR scanner described in
+  the [FAQ](docs/faq.md#does-it-send-anything-to-you). There is no account to take
+  over — and, equally, nothing we can revoke for you remotely.
 - **The exported diagnostics file describes your PC and your network.** Read it
   before you attach it to a public issue.
 

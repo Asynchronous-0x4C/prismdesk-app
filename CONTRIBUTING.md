@@ -49,9 +49,9 @@ built first is what fixes a problem several people have** — so describe the
 problem you hit, not only the feature you thought of. The problem is the part
 that can be solved another way.
 
-Some things are decided and will not change. The frame rate is not advertised,
-end-to-end latency is not published, and there is no macOS, Linux or iPad
-version. [docs/faq.md](docs/faq.md) explains each of those.
+Some things are decided for now. The frame rate is not advertised, latency has no
+published number yet, and there is no macOS, Linux or iPad version today.
+[docs/faq.md](docs/faq.md) explains each of those.
 
 ## Documentation
 

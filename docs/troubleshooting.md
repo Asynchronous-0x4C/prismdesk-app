@@ -10,7 +10,7 @@ If your problem is not here, look at [Known issues](known-issues.md), and then
 
 ## Start here: the host checks itself
 
-On the PC, open the host window (the tray icon) and go to the **Connection** tab.
+On the PC, open the host window (the tray icon) and go to the **Connect** page.
 The first section, **Readiness**, checks the PC side for you. When everything is
 in order it reads **Ready**. When something is not, it opens the line that
 failed and says what to do:
@@ -23,10 +23,10 @@ failed and says what to do:
 | **Firewall** | "a rule is missing. Run the installer again" | Run the installer again. |
 | | "a rule is disabled. Enable it, or run the installer again" | Turn the rule back on in Windows Defender Firewall, or run the installer again. |
 | | "a rule points at a different exe. Run the installer again" | Run the installer again. |
-| | "a rule's port differs from the settings. Run the installer again, or reset the ports on the Settings tab" | Run the installer again. (The port fields appear on the Settings tab only with **Show details** on.) |
+| | "a rule's port differs from the settings. Run the installer again, or reset the ports in Settings" | Run the installer again. (The port fields appear on the Settings page only with **Show details** on.) |
 | | "cannot be checked (another firewall seems to be active; allow the 6 ports there)" | Allow the six ports listed in [Set up over Wi-Fi](setup-wifi.md#what-the-installer-opened) in that firewall. |
 | **Ports** | "in use by another process. Close that app" | Close the program named next to it. |
-| **Auto-start** | "does not start at logon. You can enable it on the Settings tab" | Only matters if you want PrismDesk ready after every sign-in: Settings → **Start automatically when Windows signs in**. While it is off, Readiness shows this line instead of **Ready**; devices can still connect. |
+| **Auto-start** | "does not start at logon. You can enable it in Settings" | Only matters if you want PrismDesk ready after every sign-in: Settings → **Start automatically when Windows signs in**. While it is off, Readiness shows this line instead of **Ready**; devices can still connect. |
 
 **Show details** (bottom left) shows all seven lines even when they pass. A
 screenshot with it on is also what helps most when you report a problem.
@@ -81,9 +81,9 @@ screenshot with it on is also what helps most when you report a problem.
 2. **Are both on the same network?** Same router, same subnet. A guest SSID,
    *AP isolation*, or a router that keeps its 2.4 GHz and 5 GHz networks apart
    all hide the PC.
-3. **Look at Readiness** on the host's Connection tab ([above](#start-here-the-host-checks-itself)).
+3. **Look at Readiness** on the host's Connect page ([above](#start-here-the-host-checks-itself)).
    A missing firewall rule hides the PC the same way a wrong network does.
-4. **Connect without discovery.** The host's Connection tab shows a QR code and
+4. **Connect without discovery.** The host's Connect page shows a QR code and
    a connection string. In the app, tap **Scan a QR code**, or open **Other ways
    to connect (address, USB)** → **Enter a host directly** and paste the string.
 
@@ -104,7 +104,7 @@ A VPN on the PC or on the device can hide the PC from discovery, and can also
 make a found PC impossible to connect to.
 
 - **The PC is not found.** Discovery does not cross a VPN. Paste the connection
-  string from the host's Connection tab into **Enter a host directly**. Once you
+  string from the host's Connect page into **Enter a host directly**. Once you
   have connected, the app remembers the host.
 - **The PC is found, but connecting fails.** The VPN is sending traffic for your
   local network into the tunnel. Let the VPN leave your local network alone (the
@@ -116,7 +116,7 @@ make a found PC impossible to connect to.
 ### The PC has more than one network adapter
 
 A VPN adapter, a virtual machine network or a second network card all count. The
-host's Connection tab then says *"There are 2 adapters. Pick the one on the same
+host's Connect page then says *"There are 2 adapters. Pick the one on the same
 network as the device…"* and lists **Addresses of this host**. Press **Use**
 next to the one on the same network as the device. The QR code and the
 connection string change with your choice. Prefer **USB (recommended)** when it
@@ -130,7 +130,7 @@ there and that both are on the same network."* Go through
 
 If it says *"The host is not answering. The connection went through, but nothing
 came back."* instead, the PC was reached but did not finish the connection: look
-at Readiness on the host, and at the **Log** tab for a line in red.
+at Readiness on the host, and at the **Log** page for a line in red.
 
 ## Connecting
 
@@ -138,7 +138,7 @@ at Readiness on the host, and at the **Log** tab for a line in red.
 
 You see *"A pairing PIN is required."* or *"The pairing PIN does not match."*
 
-The PIN is the six digits shown on the host's Connection tab, to the right of
+The PIN is the six digits shown on the host's Connect page, to the right of
 the QR code. Type it into **Pairing PIN (6 digits)** and press **Reconnect with
 this PIN**. Scanning the QR code fills it in for you, and the app remembers it
 for next time.
@@ -173,17 +173,15 @@ the list. If you replaced the certificate on your PC, scan its QR code again.
 
 ### "Its certificate fingerprint is unknown"
 
-The full message is *"This host encrypts its traffic, but its certificate
-fingerprint is unknown. Use the QR code or the connection string shown on the
-Connection tab of the host."* Do exactly that: the QR code and the connection
+The full message is *"This host encrypts its traffic, but its certificate fingerprint is unknown. Scan the QR code on the host's Connect page, or use the connection string copied with "Copy link" there."* Do exactly that: the QR code and the connection
 string both carry the fingerprint.
 
 ### "The host has reached its connection limit"
 
 The host already has as many devices connected as it allows. The free edition
 connects **one** device at a time; Pro connects up to four. Disconnect one of
-the other devices (in its app, or with **Disconnect** on the host's Connection
-tab), then connect again.
+the other devices (in its app, or with **Disconnect** on the host's Connect
+page), then connect again.
 
 ### "This host requires encrypted connections"
 
@@ -231,7 +229,7 @@ controls** and choose **Disconnect**.
   turned off by power settings. Move the mouse or press a key on the PC to wake
   its screen.
 - **The picture breaks into blocks and stays that way.** On the host's
-  Connection tab, press **Redraw the screen**. That resends a complete picture.
+  Connect page, press **Redraw the screen**. That resends a complete picture.
 - **"The decoder could not be started"** on the device. The message names the
   codec and size it tried. Try the app's Settings → **Codec** → **H.264**, or a
   smaller **Virtual display resolution**, and connect again.
@@ -297,7 +295,7 @@ here:
 **HDR arrives but looks like SDR.** Some panels cannot get brighter than SDR; the
 app says so under **Color space**. See [HDR](hdr.md#devices-whose-panel-cannot-use-it).
 To check what is really being sent, turn on **Show details** on the host and
-read **HDR as measured** on the Connection tab.
+read **HDR as measured** on the Connect page.
 
 ### The camera does not work
 

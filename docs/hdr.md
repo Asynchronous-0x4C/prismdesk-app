@@ -37,7 +37,7 @@ checkbox on the machine, which is why the host measures it instead of trusting
 the settings.
 
 On the PC: host window → tick **Show details** in the sidebar → the
-**Connection** tab gains an **HDR as measured** section, with a *re-measure*
+**Connect** page gains an **HDR as measured** section, with a *re-measure*
 button. That readout is the answer to "am I really getting HDR", and it is taken
 from the picture rather than from the configuration.
 
@@ -66,28 +66,28 @@ On a **Google Pixel 9**:
 | Colour space, requested and produced | **BT.2020 / PQ / limited** — no silent downgrade at either end |
 | SDR white, luma code value | expected 588, measured **588** |
 
-On the same PC, same screen, 2944x1840 at 60 Hz, ultra-low-latency profile:
+Bandwidth, read from the PC's NIC counters. A Release build of 1.2.0, Lenovo Idea Tab Pro,
+2944x1840, a 60 fps test load, H.265, encryption on, the median of the per-second
+sends over five 60-second runs, on two nights (1 and 2 November 2026):
 
-| Session | Bit rate |
-|---|---|
-| H.265, HDR10 | **2,800 kbps** |
-| H.265, SDR | 6,800 kbps |
-| H.264, SDR | 7,100 kbps |
+| Profile | On screen | HDR10 | SDR |
+|---|---|---|---|
+| Low latency | A small area moving | **306 / 304 kbps** | 1,527 / 1,527 kbps |
+| Low latency | Full-screen motion | **13,287 / 13,273 kbps** | 14,143 / 14,136 kbps |
+| Balanced | A small area moving | **4,299 / 4,294 kbps** | 4,185 / 4,178 kbps |
+| Balanced | Full-screen motion | **7,736 / 7,723 kbps** | 8,041 / 8,042 kbps |
 
-**HDR10 used less bandwidth than SDR here, not more.** One run per row, one PC,
-one picture on screen; treat it as "HDR does not cost bandwidth on this material"
-rather than as a rate you can plan around.
+**HDR10 was within a few percent of SDR here, in both directions, with one
+exception:** in the low-latency profile with a small area moving it used about a
+fifth of the bandwidth. We have not worked out why. Treat this as "HDR does not cost much
+bandwidth on these loads" rather than as a rate you can plan around.
 
-**These runs were held at 38 fps by a capture-pacing bug that was fixed before
-release.** After the fix, all three sessions run at 60 fps on the same setup. The
-bit rates above are from the 38 fps runs; bandwidth at 60 fps has not been
-re-measured yet.
+Starting a session took **0.97 s with HDR and 0.82 s without** on an early build,
+one run each.
 
-Starting a session took **0.97 s with HDR and 0.82 s without** — the same
-measurement, one run each.
-
-**What has not been measured:** GPU load with HDR against SDR, and bandwidth on
-moving content. Neither is claimed anywhere.
+**What has not been published:** GPU load with HDR against SDR. GPU power moved by
+about 6 W between the two nights, even with nothing being encoded, so a comparison
+would not mean much yet.
 
 See also: [Troubleshooting](troubleshooting.md#hdr-does-not-come-through) ·
 [Devices](devices.md) · [FAQ](faq.md)

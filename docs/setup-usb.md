@@ -46,7 +46,7 @@ Wi-Fi.
    had to be disabled before anything would connect — over the cable as much as
    over Wi-Fi.
 4. If none of that helps, the problem is more likely on the PC side than in the
-   cable: look at **Readiness** on the host's Connection tab, and see
+   cable: look at **Readiness** on the host's Connect page, and see
    [Troubleshooting](troubleshooting.md) for what else hides a host. If you
    still cannot connect, open an [issue](https://github.com/Asynchronous-0x4C/prismdesk-app/issues/new/choose) with the
    diagnostics attached.

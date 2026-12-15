@@ -51,7 +51,7 @@ Both are honest gaps, not complaints about your hardware:
   and it matched expectations on the machine — but the code path suggests it
   should be checked properly, and it has not been.
 
-**Latency is not published anywhere in PrismDesk**, pen included, because it
-has not been measured in a way worth publishing.
+**There is no latency number for the pen.** Input latency has not been measured;
+the [FAQ](faq.md) says what has been measured for the picture.
 
 See also: [Devices](devices.md) · [Known issues](known-issues.md)

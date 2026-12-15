@@ -65,7 +65,7 @@ backwards picture.
 ## "PrismDesk Camera" is not in the list
 
 - **Is the host running?** The camera only exists while it is.
-- **Is the virtual camera turned on?** The host window's Settings tab says
+- **Is the virtual camera turned on?** The host window's Settings page says
   *registered with Windows*, *not registered*, or *off*.
 - **Was the app already open?** Apps enumerate cameras when they start. Close it
   and open it again.

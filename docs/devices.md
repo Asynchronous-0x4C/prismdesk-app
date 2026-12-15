@@ -10,7 +10,7 @@ inferred.
 
 | Device | Android | What was seen |
 |---|---|---|
-| **Lenovo Idea Tab Pro** (TB373FU) | 16 | The main measurement device. Bandwidth, idle rate, frame timing and every recovery test were measured on it, at 1840×2944. Also one of the four in the four-at-once test. **HDR has not been measured on this device.** |
+| **Lenovo Idea Tab Pro** (TB373FU) | 16 | The main measurement device. Bandwidth, idle rate, frame timing and every recovery test were measured on it, at 1840×2944. Also one of the four in the four-at-once test. HDR10 bandwidth was measured on it ([HDR](hdr.md)); **the end-to-end HDR check (`hdrSdrRatio`) was not run on it.** |
 | **Google Pixel 9** | — | **HDR10 end to end**, twice (`hdrSdrRatio` 7.999703, BT.2020/PQ, no downgrade). Also one of the four in the four-at-once test. |
 | **Google Pixel 6** | — | One of the four in the four-at-once test. Also used against a second PC (below). |
 | **Google Pixel 3** | — | One of the four in the four-at-once test. |
@@ -26,7 +26,7 @@ per-device column for them yet.
 
 ## Reported by other people
 
-Nothing yet — PrismDesk is not out.
+Nothing yet.
 
 Reports arrive as [device reports](https://github.com/Asynchronous-0x4C/prismdesk-app/issues/new?template=device-report.yml)
 and are copied into this table by hand, with the issue number, so that where a
@@ -49,8 +49,7 @@ is as much about coverage as about faults.
 - **Budget hardware, beyond one tablet.** The TCL Tab 11 Gen2 above is the only
   low-cost device tried, and only for the basics. Try the free edition on your own
   device before you pay for anything.
-- **iPads, iPhones, macOS, Linux, Windows 10.** Not supported, not planned for
-  1.0.
+- **iPads, iPhones, macOS, Linux, Windows 10.** Not supported.
 - **Anything below Android 8.0 (API 26)**, or without a hardware H.264 decoder.
 
 See also: [HDR](hdr.md) · [Pen](pen.md) · [Known issues](known-issues.md)

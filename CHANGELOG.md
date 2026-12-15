@@ -5,6 +5,47 @@ What changed in each release, written for the people who use PrismDesk.
 The version number is the one in the host window's title bar, and on the device
 under Settings → About → Third-party licenses.
 
+## 1.4.0 — 2026-12-15
+
+Update the PC first, then the app. 1.4.0 and 1.3.0 still connect to each other in
+either direction; the PC readings and now-playing widgets need a 1.4.0 host.
+
+### Added
+
+- **PrismDesk Client for Windows.** Use a second Windows 11 PC as the extra
+  screen. It has its own installer and needs no administrator rights. It finds the
+  host on your network, reconnects to the last host by itself, can start in the
+  notification area when you sign in, goes full screen, and is available in
+  English and Japanese. Right-click the picture for the menu, and hold Esc for one
+  second to take your keyboard and mouse back.
+- **Device dashboard (Android).** Arrange what the device shows around the
+  stream: the video, clock, battery, network and connection quality, device heat,
+  now-playing with playback buttons, and the PC's CPU, memory and GPU. Built-in
+  layouts with video, and renaming them, are free. Changing where the widgets go
+  and the layouts without video are part of PrismDesk Pro on the host.
+
+### Changed
+
+- **Orientation while streaming is now Fixed or Automatic.** The stream uses the
+  orientation the device is in: **Fixed** keeps the one you started in and
+  **Automatic** follows the device as you rotate it. If you had chosen Landscape
+  or Portrait, it is now Fixed, so starting while holding the device upright gives
+  an upright stream.
+- **The virtual display keeps its scale and position.** When the same device
+  connects again, Windows recognises its display. A different orientation,
+  resolution or refresh rate counts as a different display. This needs the display
+  driver installed by the 1.4.0 host.
+- The default resolution on Android is **Automatic (fit the video area)**.
+
+### Fixed
+
+- On an unencrypted session, one forged network packet could leave the picture
+  frozen until you reconnected.
+- The host could stop with an error while ending a session when two devices were
+  connected with audio.
+- The app no longer drops key and button releases when input is queued up, and it
+  tells you when the input connection is lost instead of silently ignoring touches.
+
 ## 1.3.0 — 2026-11-03
 
 Update both ends to get everything in this release. 1.3.0 still connects to 1.2.0

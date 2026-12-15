@@ -32,18 +32,19 @@ No. Windows 11 on the PC side, Android 8.0 or later on the device side.
 
 We do not advertise one, and we would rather explain why than pick a number.
 
-The rate follows what Windows composes for the virtual display. With a 75 Hz
-primary display, the achievable rates are 75, 37.5 and 25 — **60 is simply not on
-that list.** On a 60 Hz machine the list is different again. Anyone promising you
-a frame rate is promising you the number from their monitor, not yours.
+The rate follows what Windows composes for the virtual display and what your
+device manages to present, so it depends on your PC, your device and what is on
+screen. The free edition is the way to find out on your own hardware.
 
 ### How fast is it? What is the latency?
 
-**We do not publish a latency figure, because we have not measured one we would
-stand behind.** Measuring end to end honestly is harder than it sounds, and a
-number taken from the app's own reporting would be marking our own homework.
+**There is no latency number here yet.** Our test tool can estimate one: from the
+PC's `Present()` to the moment the device's compositor (SurfaceFlinger) presents
+the frame. That interval leaves out both
+panels, and it has not been checked against a high-speed camera, so its bias is
+unknown. On the current release it is one night of runs so far.
 
-If you know how you would measure it, we would like to hear it —
+If you know how you would measure it better, we would like to hear it —
 [Discussions](https://github.com/Asynchronous-0x4C/prismdesk-app/discussions).
 
 ### Do I need a licence for every PC?
@@ -56,20 +57,27 @@ requirements and we cannot fix it with you, there is a refund within 14 days:
 
 ### Does it send anything to you?
 
-**No usage data, ever.** No account, no telemetry, and **no automatic update
-check**. The pixels go straight from your PC to your device.
+**No usage data comes to us, ever.** No account, no telemetry, and **no automatic
+update check**. The pixels go straight from your PC to your device.
 
-**PrismDesk reaches the internet only while you are pressing one of two kinds of
-button**, and never in the background or at start-up:
+**The host on your PC reaches the internet only while you are pressing one of two
+kinds of button**, and never in the background or at start-up:
 
-- **Check for updates** (Settings tab) fetches one small file from our website
+- **Check for updates** (Settings page) fetches one small file from our website
   that says which version is the latest. **No version number, nothing about your
   PC, and no identifier of any kind is sent** — we cannot tell one press from
   another. Nothing is downloaded or installed; if there is a newer version,
   PrismDesk says so and offers to open the download page.
 - The three licence buttons below.
 
-**Press neither, and the app never leaves your own network.**
+**Press neither, and the host never leaves your own network.**
+
+**One exception, on the Android device: the QR scanner.** It is Google's ML Kit,
+built into the app. The camera picture stays on the device, but ML Kit sends Google
+usage metrics (device model, OS version, app version, an install identifier,
+timings and the like) when the scanner runs. We cannot switch that off and we do
+not receive them. The [privacy policy](https://prismdesk.app/privacy) lists them. Whether ML
+Kit also sends anything if the scanner is never opened has not been measured.
 
 **PrismDesk Pro contacts our payment provider, Polar, only when you press
 Activate, Check license or Deactivate this PC** — never in the background and
@@ -80,8 +88,8 @@ and it keeps working even when Polar is unreachable. See
 
 ### Is my screen encrypted on the wire?
 
-Yes. **TLS 1.3** on the control and input channels; **AES-256-GCM** on video,
-audio and camera. The device pins the PC's certificate fingerprint, which is why
+Yes. **TLS 1.3** on the control and input channels (TLS 1.2 on Android versions
+without 1.3); **AES-256-GCM** on video, audio and camera. The device pins the PC's certificate fingerprint, which is why
 connecting by QR code or connection URI is better than typing an address — those
 two carry the fingerprint, and a typed address does not.
 

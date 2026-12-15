@@ -9,19 +9,22 @@ router, and there is no account to create.
    the firewall rules and the start-up entry itself. Windows will probably warn
    about the installer first — see ["Windows protected your PC"](smartscreen.md)
    for what to check before you run it.
-2. **Install PrismDesk on the Android device** from Google Play (or the APK on
-   the [Releases page](https://github.com/Asynchronous-0x4C/prismdesk-app/releases)).
+2. **Install PrismDesk on the Android device** from
+   [Google Play](https://play.google.com/store/apps/details?id=com.prismdesk.client).
 3. **Make sure PrismDesk is running on the PC.** If you left *Start PrismDesk
    when I sign in to Windows, ready to accept a tablet* ticked during setup, it
    already is — look for the tray icon. Closing the host window does not stop
    it; it stays in the tray.
 4. **Open the app on the device.** Hosts on the same network appear by
    themselves. Tap one and it connects with your saved settings.
+5. **The first time, type the PIN.** The app asks for the six digits shown at the
+   top of the host's **Connect** page, then remembers them. Scanning the QR code on
+   that page instead fills the PIN in for you.
 
 That is the whole setup. The two only have to be on the same network — the same
 router, and the same subnet.
 
-The host window checks its own side for you: the **Connection** tab starts with
+The host window checks its own side for you: the **Connect** page starts with
 **Readiness**, which reads **Ready** when the driver, the firewall rules, the
 ports and the sign-in start-up entry are all in order, and names the part that
 is not when something is wrong. (If you unticked the start-up entry, that line
@@ -46,13 +49,13 @@ it answers.
 
 ## Connecting without discovery
 
-Discovery is a convenience, not the only route. The host window's **Connection**
-tab shows two things that work even when nothing is found:
+Discovery is a convenience, not the only route. The host window's **Connect**
+page has two things that work even when nothing is found:
 
 - **A QR code.** In the app, tap **Scan a QR code**.
-- **A connection string** (`prismdesk://…`, with a **Copy** button next to it).
-  In the app, open **Other ways to connect (address, USB)** → **Enter a host
-  directly**, and paste it.
+- **A connection string** (`prismdesk://…`). It is not shown on screen; press
+  **Copy link**. In the app, open **Other ways to connect (address, USB)** →
+  **Enter a host directly**, and paste it.
 
 **Use one of these two rather than typing a bare address.** Both carry the PC's
 certificate fingerprint (`fp=`), so the device can tell your PC from anything
@@ -61,7 +64,7 @@ address typed by hand does not carry it: the app trusts whatever fingerprint
 answers at that address the first time, and marks the host only **Encrypted**.
 
 If the PC has more than one network adapter — a VPN adapter counts as one — the
-Connection tab lists **Addresses of this host** and asks which one to hand out,
+Connect page lists **Addresses of this host** and asks which one to hand out,
 and the QR code changes with your choice. Pick the address on the same network
 as the tablet.
 
@@ -73,8 +76,8 @@ rule for each:
 | Port | | |
 |---|---|---|
 | 45100 | UDP | Discovery — how the app finds the PC |
-| 45101 | TCP | Control (TLS 1.3) |
-| 45102 | TCP | Input — touch, pen, keyboard (TLS 1.3) |
+| 45101 | TCP | Control (TLS 1.3 or 1.2) |
+| 45102 | TCP | Input — touch, pen, keyboard (TLS 1.3 or 1.2) |
 | 45103 | UDP | Video, and the heartbeat that keeps the session alive (AES-256-GCM) |
 | 45104 | UDP | Audio (AES-256-GCM) |
 | 45105 | UDP | From the device: heartbeat replies, resend requests, and the camera (AES-256-GCM) |

@@ -1,11 +1,12 @@
 PrismDesk - Third-Party Software Notices
 ========================================
 
-Product   : PrismDesk for Windows 1.1.0
-Applies to: WindowsHost.exe, PrismDeskSetup.exe, PrismDeskCam.dll,
+Product   : PrismDesk for Windows
+Applies to: WindowsHost.exe, WindowsClient.exe, PrismDeskSetup.exe, PrismDeskCam.dll,
             Driver\PrismDeskVdd.dll, Driver\PrismDeskVdd.inf, Driver\PrismDeskVdd.cat,
-            and the PrismDesk installer (PrismDesk-1.1.0-setup.exe)
-Updated   : 2026-10-10
+            the PrismDesk installer (PrismDesk-<version>-setup.exe) and the
+            PrismDesk Windows client installer (PrismDesk-Client-<version>-setup.exe)
+Updated   : 2026-12-15
 
 PrismDesk is proprietary software licensed under the PrismDesk End User
 License Agreement (EULA.txt). It incorporates the third-party components
@@ -163,7 +164,7 @@ CONTENTS
    Version    : v1.92.9b (commit f1cc2ae15e53a861a874c3034aae6798fde194ab)
    Copyright  : Copyright (c) 2014-2026 Omar Cornut
    License    : MIT License
-   Used in    : WindowsHost.exe
+   Used in    : WindowsHost.exe, WindowsClient.exe
 
    The MIT License (MIT)
 
@@ -197,7 +198,7 @@ CONTENTS
                  imstb_rectpack.h, imstb_textedit.h - slightly modified)
    Copyright  : Copyright (c) 2017 Sean Barrett
    License    : MIT License or Public Domain (dual, at your option)
-   Used in    : WindowsHost.exe
+   Used in    : WindowsHost.exe, WindowsClient.exe
 
    ------------------------------------------------------------------------------
    This software is available under 2 licenses -- choose whichever you prefer.
@@ -318,7 +319,7 @@ CONTENTS
    Version    : NVENCAPI 13.1
    Copyright  : Copyright (c) 2010-2026 NVIDIA Corporation
    License    : MIT License (applies to the header file only)
-   Used in    : WindowsHost.exe
+   Used in    : WindowsHost.exe, WindowsClient.exe (NVDEC decoding only)
 
    Three headers are used: nvEncodeAPI.h (NVENC), and nvcuvid.h and
    cuviddec.h (NVDEC). PrismDesk calls the NVIDIA encoder and decoder at

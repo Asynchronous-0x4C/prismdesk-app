@@ -1,6 +1,6 @@
 # Known issues
 
-Current as of **1.3.0**. Fixed entries stay on this page with the version
+Current as of **1.4.0**. Fixed entries stay on this page with the version
 that fixed them, so that a search that lands here still confirms the symptom.
 
 Anything not listed here is either on a page of its own (below), in
@@ -92,9 +92,8 @@ started while the app holds the camera.** Close the camera app first.
 
 ## Not broken, but often asked about
 
-- **No frame rate is advertised.** The rate follows what Windows composes: with a
-  75 Hz primary display the achievable rates are 75, 37.5 and 25 — 60 is not on
-  that list. See the [FAQ](faq.md).
+- **No frame rate is advertised.** The rate follows what Windows composes for the
+  virtual display and what your device manages to present. See the [FAQ](faq.md).
 - **Windows 10 is not supported** and the installer stops on it, by design.
 - **The installer triggers a SmartScreen warning.** See
   [SmartScreen](smartscreen.md).
@@ -106,9 +105,9 @@ nobody has measured them:
 
 | | |
 |---|---|
-| **End-to-end latency** | Not published. There is no measurement we would stand behind. If you have a method, say so in [Discussions](https://github.com/Asynchronous-0x4C/prismdesk-app/discussions). |
-| **Long-run stability** | No soak test has been run, so nothing is claimed about how long a session stays up. |
-| **HDR versus SDR cost** | The GPU difference between HDR and SDR, and the bandwidth difference on moving content, have not been measured. |
+| **End-to-end latency** | No number published yet: see the [FAQ](faq.md). If you have a better method, say so in [Discussions](https://github.com/Asynchronous-0x4C/prismdesk-app/discussions). |
+| **Long-run stability** | One 90-minute session on a development build held steady on one setup. No multi-hour test has been run on a release build, so nothing is claimed about how long a session stays up. |
+| **HDR versus SDR cost** | Bandwidth has been measured ([HDR](hdr.md)). The GPU difference has not been published: GPU power moved by about 6 W between nights, even with nothing being encoded. |
 | **Budget hardware** | One low-cost tablet has been tried, for the basics only; nothing was measured on it. See [Devices](devices.md). |
 
 ## Fixed
